@@ -1,0 +1,47 @@
+{* ============================================================
+   Archivo: layout.latte
+   Propósito: Plantilla BASE. Define el esqueleto HTML común.
+   Todas las demás páginas heredan de esta con {layout}
+   Los {block} son "huecos" que las páginas hijas rellenan.
+============================================================ *}
+<!DOCTYPE html>                                  {* Declaración de documento HTML5 *}
+<html lang="es">                                 {* Atributo de idioma para accesibilidad *}
+<head>
+    <meta charset="UTF-8">                       {* Codificación para tildes y ñ *}
+    <meta name="viewport"
+          content="width=device-width,
+          initial-scale=1.0">                    {* Responsive: adapta al ancho del dispositivo *}
+
+    {* Cada página hija sobreescribe este bloque con su propio título *}
+    <title>{block title}Gestión de Alumnos{/block}</title>
+
+    {* Hoja de estilos CSS — ruta absoluta desde la raíz web *}
+    <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+
+<header>                                         {* Cabecera visible en todas las páginas *}
+    <div class="header-content">
+        <h1>🎓 Gestión de Alumnos DAW</h1>       {* Título de la aplicación *}
+
+        {* Bloque nav: el login lo sobreescribe para mostrar solo texto sin menú *}
+        {block nav}
+        <nav>                                    {* Menú de navegación por defecto *}
+            <a href="/">🏠 Inicio</a>             {* Enlace a la página principal *}
+            <a href="/dashboard">📊 Dashboard</a> {* Enlace al formulario de inserción *}
+            <a href="/logout">🚪 Cerrar sesión</a>{* Enlace para destruir la sesión *}
+        </nav>
+        {/block}                                 {* Fin del bloque nav *}
+    </div>
+</header>
+
+<main>                                           {* Contenido principal de cada página *}
+    {block content}{/block}                      {* Hueco que cada página hija rellena *}
+</main>
+
+<footer>                                         {* Pie de página común a todas las vistas *}
+    <p>Aplicación desarrollada con Flight PHP + Latte &mdash; DWES</p>
+</footer>
+
+</body>
+</html>

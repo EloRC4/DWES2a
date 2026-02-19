@@ -1,0 +1,41 @@
+{layout '../templates/layout.latte'}   {* Heredamos el esqueleto HTML del layout *}
+
+{block title}Iniciar sesión{/block}              {* Sobreescribimos el título del navegador *}
+
+{* Sobreescribimos nav para no mostrar el menú completo en el login *}
+{block nav}
+<nav>
+    <span>Identifícate para continuar</span>     {* Texto informativo en lugar del menú *}
+</nav>
+{/block}
+
+{block content}                                  {* Comenzamos el contenido de esta página *}
+<div class="card login-card">                    {* Tarjeta centrada con estilos de login *}
+    <h2>👤 Identificación de Usuario</h2>
+    <p>Introduce tu nombre para acceder a la aplicación.</p>
+
+    {* Mostramos el error solo si $error no está vacío *}
+    {* $error lo envía el controlador cuando la validación falla *}
+    {if $error}
+        <div class="alert alert-error">⚠️ {$error}</div>  {* Caja roja con el mensaje *}
+    {/if}
+
+    {* Formulario que envía por POST a la ruta /login (loginPost()) *}
+    <form action="/login" method="POST" class="form">
+        <div class="form-group">
+            <label for="nombre">Tu nombre:</label>
+            <input
+                type="text"                      {* Campo de texto libre *}
+                id="nombre"                      {* Vincula con el label for="nombre" *}
+                name="nombre"                    {* Nombre del campo en el POST *}
+                placeholder="Ej: María García"  {* Texto de ayuda dentro del input *}
+                maxlength="60"                   {* Límite de caracteres (cliente) *}
+                required                         {* Campo obligatorio HTML5 *}
+                autofocus                        {* El cursor aparece aquí al cargar *}
+            >
+        </div>
+        <button type="submit"                    {* Botón que envía el formulario *}
+                class="btn btn-primary">Entrar →</button>
+    </form>
+</div>
+{/block}                                         {* Fin del bloque content *}

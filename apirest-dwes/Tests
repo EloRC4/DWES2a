@@ -1,0 +1,31 @@
+# Documentación: comprueba que la API arranca y devuelve el mapa de rutas
+curl -s http://flightapi.local/ | python3 -m json.tool
+
+# GET /lugares -> prueba que findAll() devuelve los 23 lugares insertados en la BD
+curl -s http://flightapi.local/lugares | python3 -m json.tool
+
+# GET /lugares/1 -> prueba que findById() encuentra un registro existente y devuelve 200
+curl -s http://flightapi.local/lugares/1 | python3 -m json.tool
+
+# GET /lugares/999 -> prueba que findById() devuelve 404 cuando el ID no existe en BD
+curl -s -w "\nHTTP Status: %{http_code}\n" http://flightapi.local/lugares/999
+
+# POST /lugares -> prueba que insert() crea un nuevo lugar y devuelve 201 con el registro creado
+curl -s -X POST http://flightapi.local/lugares \
+  -d "zona=Centro&tipo=cultural&nombre=Museo+Arqueologico" | python3 -m json.tool
+  
+# POST sin campos -> prueba que la validación devuelve 422 cuando faltan campos obligatorios
+curl -s -w "\nHTTP Status: %{http_code}\n" -X POST http://flightapi.local/lugares \
+  -d "zona=Centro"
+  
+# GET /sync/dummyjson -> prueba la llamada cURL a DummyJSON, el mapeo de campos
+# (name->nombre, cuisine->zona, mealType->tipo) y la inserción en BD
+curl -s http://flightapi.local/sync/dummyjson | python3 -m json.tool
+
+# GET /servicios/tiempo -> prueba la llamada a Open-Meteo, lee temperatura/lluvia
+# y filtra lugares de la BD según el tiempo (lluvia->histórico, sol->turístico)
+curl -s http://flightapi.local/servicios/tiempo | python3 -m json.tool
+
+# GET /estadisticas -> prueba PHP-ML LeastSquares, correlación de Pearson,
+# y distribución de lugares por zona y tipo sobre los datos de la BD
+curl -s http://flightapi.local/estadisticas | python3 -m json.tool

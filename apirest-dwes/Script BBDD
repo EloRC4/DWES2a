@@ -1,0 +1,35 @@
+USE flightapi;
+
+CREATE TABLE lugares (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    zona VARCHAR(100) NOT NULL,
+    tipo VARCHAR(100) NOT NULL,
+    nombre VARCHAR(255) NOT NULL
+);
+
+INSERT INTO lugares (zona, tipo, nombre) VALUES
+('Occidente', 'ciudad', 'Avilés'),
+('Occidente', 'ciudad', 'Luarca'),
+('Occidente', 'pueblo', 'Cudillero'),
+('Occidente', 'pueblo', 'Tapia de Casariego'),
+('Occidente', 'turístico', 'Navia'),
+('Occidente', 'turístico', 'Valdés'),
+('Occidente', 'histórico', 'Castropol'),
+('Occidente', 'histórico', 'Vegadeo'),
+('Oriente', 'ciudad', 'Ribadesella'),
+('Oriente', 'pueblo', 'Colunga'),
+('Oriente', 'pueblo', 'Lastres'),
+('Oriente', 'turístico', 'Llanes'),
+('Oriente', 'turístico', 'Ribadesella'),
+('Oriente', 'histórico', 'Villaviciosa'),
+('Oriente', 'histórico', 'Cabrales'),
+('Centro', 'ciudad', 'Oviedo'),
+('Centro', 'ciudad', 'Gijón'),
+('Centro', 'pueblo', 'Mieres'),
+('Centro', 'pueblo', 'Siero'),
+('Centro', 'turístico', 'Oviedo'),
+('Centro', 'turístico', 'Luarca'),
+('Centro', 'histórico', 'Grado'),
+('Centro', 'histórico', 'Cangas de Onís');
+
+EXIT;

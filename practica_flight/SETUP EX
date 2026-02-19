@@ -1,0 +1,154 @@
+Guía de instalación en PC nuevo
+PASO 1: Instalar dependencias del sistema
+bash# Actualizar repositorios
+sudo apt update
+
+# Instalar PHP y módulos necesarios
+sudo apt install -y php php-cli php-json php-mbstring php-xml unzip curl git
+
+# Verificar que PHP se instaló correctamente
+php -v
+
+PASO 2: Instalar Composer
+bash# Descargar e instalar Composer globalmente
+curl -sS https://getcomposer.org/installer | php
+sudo mv composer.phar /usr/local/bin/composer
+sudo chmod +x /usr/local/bin/composer
+
+# Verificar Composer
+composer -V
+
+PASO 3: Instalar y activar Apache
+bash# Instalar Apache
+sudo apt install -y apache2 libapache2-mod-php
+
+# Activar el módulo rewrite (necesario para el .htaccess de Flight)
+sudo a2enmod rewrite
+
+# Reiniciar Apache para aplicar cambios
+sudo systemctl restart apache2
+
+# Verificar que Apache está corriendo
+sudo systemctl status apache2
+
+PASO 4: Clonar el proyecto desde Git
+bash# Ir a la carpeta web de Apache
+cd /var/www/html
+
+# Clonar tu repositorio (cambia la URL por la tuya)
+sudo git clone https://github.com/TU_USUARIO/TU_REPOSITORIO.git practica_flight
+
+# Entrar en la carpeta
+cd practica_flight
+
+PASO 5: Instalar dependencias PHP del proyecto
+bash# Esto lee el composer.json y descarga Flight y Latte en vendor/
+composer install
+
+PASO 6: Crear carpetas necesarias y dar permisos
+bash# Crear carpeta tmp si no está en el repositorio
+# (es normal que Git no la suba porque suele estar en .gitignore)
+mkdir -p tmp
+
+# Dar permisos de escritura a tmp y data
+# www-data es el usuario de Apache en Ubuntu
+sudo chown -R www-data:www-data /var/www/html/practica_flight
+sudo chmod -R 755 /var/www/html/practica_flight
+sudo chmod 775 tmp
+sudo chmod 775 data
+sudo chmod 664 data/datos.json
+
+PASO 7: Configurar Apache para permitir .htaccess
+bash# Abrir el archivo de configuración de Apache
+sudo nano /etc/apache2/sites-available/000-default.conf
+Dentro del nano busca la línea DocumentRoot /var/www/html y justo debajo añade esto:
+apache<Directory /var/www/html/practica_flight>
+    AllowOverride All
+    Require all granted
+</Directory>
+Queda así:
+apache<VirtualHost *:80>
+    ServerAdmin webmaster@localhost
+    DocumentRoot /var/www/html
+
+    <Directory /var/www/html/practica_flight>
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+Guarda con Ctrl+O -> Enter -> Ctrl+X
+bash# Reiniciar Apache para aplicar la configuración
+sudo systemctl restart apache2
+```
+
+---
+
+## PASO 8: Abrir en el navegador
+
+Abre el navegador y ve a:
+```
+http://localhost/practica_flight
+
+ANTES DE IR AL PC NUEVO: preparar Git correctamente
+En tu PC actual ejecuta esto para asegurarte de que el repositorio está bien:
+bashcd /var/www/html/practica_flight
+
+# Crear .gitignore para no subir vendor/ ni tmp/
+cat > .gitignore << 'EOF'
+vendor/
+tmp/
+*.log
+EOF
+
+# Iniciar git si no lo has hecho ya
+git init
+
+# Añadir todos los archivos
+git add .
+
+# Hacer commit
+git commit -m "Practica Flight PHP completa"
+
+# Subir a GitHub (cambia la URL por la tuya)
+git remote add origin https://github.com/TU_USUARIO/TU_REPOSITORIO.git
+git push -u origin main
+
+Resumen de comandos en el PC nuevo (todo junto)
+bashsudo apt update
+sudo apt install -y php php-cli php-json php-mbstring php-xml unzip curl git apache2 libapache2-mod-php
+curl -sS https://getcomposer.org/installer | php
+sudo mv composer.phar /usr/local/bin/composer
+sudo chmod +x /usr/local/bin/composer
+sudo a2enmod rewrite
+sudo systemctl restart apache2
+cd /var/www/html
+sudo git clone https://github.com/TU_USUARIO/TU_REPOSITORIO.git practica_flight
+cd practica_flight
+composer install
+mkdir -p tmp
+sudo chown -R www-data:www-data /var/www/html/practica_flight
+sudo chmod -R 755 /var/www/html/practica_flight
+sudo chmod 775 tmp data
+sudo chmod 664 data/datos.json
+Luego configura el 000-default.conf como en el Paso 7, reinicia Apache y abre http://localhost/practica_flight.
+
+Si algo falla, comandos de diagnóstico
+bash# Ver errores de Apache en tiempo real
+sudo tail -f /var/log/apache2/error.log
+
+# Verificar que mod_rewrite está activo
+apache2ctl -M | grep rewrite
+
+# Verificar permisos de la carpeta
+ls -la /var/www/html/practica_flight
+
+# Verificar que el JSON es válido
+php -r "print_r(json_decode(file_get_contents('data/datos.json')));"
+
+# Probar sintaxis de los PHP
+php -l index.php
+php -l app/models/DataModel.php
+php -l app/controllers/AppController.php

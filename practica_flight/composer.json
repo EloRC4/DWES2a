@@ -1,0 +1,6 @@
+{
+    "require": {
+        "mikecao/flight": "^3.18",
+        "latte/latte": "^3.0"
+    }
+}

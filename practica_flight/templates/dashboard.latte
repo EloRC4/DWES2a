@@ -1,0 +1,144 @@
+{layout '../templates/layout.latte'}   {* Heredamos el esqueleto HTML del layout *}
+
+{block title}Dashboard — Insertar Alumno{/block} {* Título de esta página *}
+
+{block content}                                  {* Contenido del dashboard *}
+
+{* ── BARRA SUPERIOR ────────────────────────────────────────────────── *}
+<div class="welcome-bar">
+    📊 Dashboard de <strong>{$usuario}</strong>  {* Nombre del usuario logueado *}
+    &nbsp;|&nbsp;
+    <a href="/" class="btn btn-small">🏠 Volver al Inicio</a>
+</div>
+
+<div class="card">
+    <h2>➕ Insertar Nuevo Alumno</h2>
+
+    {* ── BLOQUE DE ERRORES ──────────────────────────────────────────── *}
+    {* count($errores) > 0 significa que el modelo encontró problemas *}
+    {* La primera carga del formulario tiene $errores = [] (vacío) *}
+    {if count($errores) > 0}
+    <div class="alert alert-error">
+        <strong>⚠️ Corrige los siguientes errores:</strong>
+        <ul>
+            {* Recorremos el array asociativo: clave=campo, valor=mensaje *}
+            {foreach $errores as $campo => $msg}
+                <li>{$msg}</li>                  {* Mostramos cada mensaje de error *}
+            {/foreach}
+        </ul>
+    </div>
+    {/if}
+
+    {* ── FORMULARIO DE INSERCIÓN ────────────────────────────────────── *}
+    {* action="/dashboard" → POST va al controlador dashboardPost() *}
+    {* novalidate → desactivamos validación HTML5 para que actúe el servidor *}
+    <form action="/dashboard" method="POST" class="form form-grid" novalidate>
+
+        {* ── COLUMNA IZQUIERDA: Datos personales ── *}
+        <div class="form-section">
+            <h3>Datos personales</h3>
+
+            {* CAMPO ID ─────────────────────────────────────────────── *}
+            {* has-error añade borde rojo si isset($errores['id']) es true *}
+            <div class="form-group {if isset($errores['id'])}has-error{/if}">
+                <label for="id">ID: <span class="required">*</span></label>
+                {* value="{$datos['id'] ?? ''}" repinta el valor tras error *}
+                {* ?? '' evita error si $datos está vacío (primera carga) *}
+                <input type="text" id="id" name="id"
+                       value="{$datos['id'] ?? ''}"
+                       placeholder="Ej: 005" maxlength="10">
+                {* Mostramos el error específico de este campo si existe *}
+                {if isset($errores['id'])}
+                    <span class="error-msg">❌ {$errores['id']}</span>
+                {/if}
+            </div>
+
+            {* CAMPO NOMBRE ─────────────────────────────────────────── *}
+            <div class="form-group {if isset($errores['nombre'])}has-error{/if}">
+                <label for="nombre">Nombre completo: <span class="required">*</span></label>
+                <input type="text" id="nombre" name="nombre"
+                       value="{$datos['nombre'] ?? ''}"
+                       placeholder="Ej: Laura Fernández" maxlength="60">
+                {if isset($errores['nombre'])}
+                    <span class="error-msg">❌ {$errores['nombre']}</span>
+                {/if}
+            </div>
+
+            {* CAMPO EDAD ──────────────────────────────────────────── *}
+            <div class="form-group {if isset($errores['edad'])}has-error{/if}">
+                <label for="edad">Edad: <span class="required">*</span></label>
+                {* type="number" muestra flechas +/- en el navegador *}
+                <input type="number" id="edad" name="edad"
+                       value="{$datos['edad'] ?? ''}"
+                       placeholder="Ej: 21" min="16" max="99">
+                {if isset($errores['edad'])}
+                    <span class="error-msg">❌ {$errores['edad']}</span>
+                {/if}
+            </div>
+
+            {* CAMPO EMAIL ─────────────────────────────────────────── *}
+            <div class="form-group {if isset($errores['email'])}has-error{/if}">
+                <label for="email">Email: <span class="required">*</span></label>
+                {* type="email" activa el teclado de email en móviles *}
+                <input type="email" id="email" name="email"
+                       value="{$datos['email'] ?? ''}"
+                       placeholder="Ej: laura@email.com" maxlength="80">
+                {if isset($errores['email'])}
+                    <span class="error-msg">❌ {$errores['email']}</span>
+                {/if}
+            </div>
+
+            {* CAMPO CURSO ─────────────────────────────────────────── *}
+            <div class="form-group {if isset($errores['curso'])}has-error{/if}">
+                <label for="curso">Curso: <span class="required">*</span></label>
+                <input type="text" id="curso" name="curso"
+                       value="{$datos['curso'] ?? ''}"
+                       placeholder="Ej: DAW2" maxlength="20">
+                {if isset($errores['curso'])}
+                    <span class="error-msg">❌ {$errores['curso']}</span>
+                {/if}
+            </div>
+        </div>
+
+        {* ── COLUMNA DERECHA: Notas de asignaturas ── *}
+        <div class="form-section">
+            <h3>Notas (0–10)</h3>
+            {* Las notas son opcionales: no tienen validación obligatoria *}
+
+            {* NOTA DWES ─────────────────────────────────────────── *}
+            <div class="form-group">
+                <label for="dwes">DWES:</label>
+                {* step="0.1" permite introducir decimales como 7.5 *}
+                <input type="number" id="dwes" name="dwes"
+                       value="{$datos['dwes'] ?? ''}"
+                       placeholder="Ej: 7.5" min="0" max="10" step="0.1">
+            </div>
+
+            {* NOTA DWEC ─────────────────────────────────────────── *}
+            <div class="form-group">
+                <label for="dwec">DWEC:</label>
+                <input type="number" id="dwec" name="dwec"
+                       value="{$datos['dwec'] ?? ''}"
+                       placeholder="Ej: 8.0" min="0" max="10" step="0.1">
+            </div>
+
+            {* NOTA DIW ──────────────────────────────────────────── *}
+            <div class="form-group">
+                <label for="diw">DIW:</label>
+                <input type="number" id="diw" name="diw"
+                       value="{$datos['diw'] ?? ''}"
+                       placeholder="Ej: 6.5" min="0" max="10" step="0.1">
+            </div>
+        </div>
+
+        {* ── BOTONES ── *}
+        {* grid-column:1/-1 en CSS hace que ocupe las 2 columnas del grid *}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">✅ Insertar Alumno</button>
+            <a href="/" class="btn btn-secondary">❌ Cancelar</a> {* Cancela sin enviar *}
+        </div>
+
+    </form>
+</div>
+
+{/block}                                          {* Fin del bloque content *}

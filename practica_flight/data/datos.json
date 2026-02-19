@@ -1,0 +1,86 @@
+[
+    {
+        "id": "001",
+        "nombre": "Ana García",
+        "edad": 20,
+        "email": "ana.garcia@email.com",
+        "curso": "DAW2",
+        "asignaturas": {
+            "DWES": 8.5,
+            "DWEC": 7,
+            "DIW": 9
+        }
+    },
+    {
+        "id": "002",
+        "nombre": "Carlos López",
+        "edad": 22,
+        "email": "carlos.lopez@email.com",
+        "curso": "DAW2",
+        "asignaturas": {
+            "DWES": 6.5,
+            "DWEC": 8,
+            "DIW": 7.5
+        }
+    },
+    {
+        "id": "003",
+        "nombre": "María Martínez",
+        "edad": 21,
+        "email": "maria.martinez@email.com",
+        "curso": "DAW1",
+        "asignaturas": {
+            "DWES": 9,
+            "DWEC": 9.5,
+            "DIW": 8
+        }
+    },
+    {
+        "id": "004",
+        "nombre": "Pedro Sánchez",
+        "edad": 23,
+        "email": "pedro.sanchez@email.com",
+        "curso": "DAW1",
+        "asignaturas": {
+            "DWES": 5,
+            "DWEC": 6,
+            "DIW": 7
+        }
+    },
+    {
+        "id": "assd",
+        "nombre": "Paco Martinez",
+        "edad": 17,
+        "email": "jsmith@enterprise.net",
+        "curso": "213",
+        "asignaturas": {
+            "DWES": null,
+            "DWEC": null,
+            "DIW": null
+        }
+    },
+    {
+        "id": "123",
+        "nombre": "Elo",
+        "edad": 26,
+        "email": "dfgdfg@sd.es",
+        "curso": "AS",
+        "asignaturas": {
+            "DWES": null,
+            "DWEC": null,
+            "DIW": null
+        }
+    },
+    {
+        "id": "435",
+        "nombre": "Jose Martinez",
+        "edad": 16,
+        "email": "Jose@gmail.com",
+        "curso": "DAW2",
+        "asignaturas": {
+            "DWES": null,
+            "DWEC": null,
+            "DIW": null
+        }
+    }
+]

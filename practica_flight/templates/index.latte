@@ -1,0 +1,128 @@
+{layout '../templates/layout.latte'}   {* Heredamos el esqueleto HTML del layout *}
+
+{block title}Inicio — Gestión de Alumnos{/block} {* Título de esta página *}
+
+{block content}                                  {* Contenido de la página principal *}
+
+{* ── BARRA DE BIENVENIDA ────────────────────────────────────────────── *}
+{* $usuario viene de $_SESSION['usuario'] pasado por el controlador *}
+<div class="welcome-bar">
+    👋 Bienvenido/a, <strong>{$usuario}</strong>  {* Nombre del usuario en sesión *}
+    &nbsp;|&nbsp;                                  {* Separador visual *}
+    <a href="/dashboard" class="btn btn-small">📊 Ir al Dashboard</a> {* Enlace al dashboard *}
+</div>
+
+{* ── FORMULARIO DE BÚSQUEDA ─────────────────────────────────────────── *}
+<div class="card">
+    <h2>🔍 Buscar Alumnos</h2>
+    {* GET: los parámetros van en la URL → permite compartir/guardar búsquedas *}
+    <form action="/" method="GET" class="form form-inline">
+
+        <div class="form-group">
+            <label for="campo">Buscar por:</label>
+            <select id="campo" name="campo" required>
+                <option value="">-- Selecciona campo --</option>
+
+                {* foreach genera una <option> por cada campo del array $campos *}
+                {* $campos = ['id','nombre','edad','email','curso'] del modelo *}
+                {foreach $campos as $c}
+                    {* Si $c coincide con la búsqueda anterior lo marca selected *}
+                    {* Esto "repinta" el select tras una búsqueda *}
+                    <option value="{$c}"
+                            {if $campoBusqueda === $c}selected{/if}>{$c}</option>
+                {/foreach}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="valor">Valor:</label>
+            {* value="{$valorBusqueda}" repinta el input tras una búsqueda *}
+            <input type="text" id="valor" name="valor"
+                   value="{$valorBusqueda}"
+                   placeholder="Escribe el valor a buscar..." required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <a href="/" class="btn btn-secondary">Limpiar</a>  {* Limpia la búsqueda *}
+    </form>
+</div>
+
+{* ── TABLA DE RESULTADOS DE BÚSQUEDA ───────────────────────────────── *}
+{* Solo se muestra si $mostrarResultados es true (se hizo una búsqueda) *}
+{if $mostrarResultados}
+<div class="card">
+    <h2>📋 Resultados
+        <span class="badge">{count($resultados)}</span>  {* Número de resultados *}
+    </h2>
+
+    {* Si el array de resultados está vacío mostramos mensaje *}
+    {if count($resultados) === 0}
+        <p class="no-results">
+            No se encontraron resultados para
+            "<em>{$valorBusqueda}</em>"           {* Valor que se buscó *}
+            en el campo
+            <strong>{$campoBusqueda}</strong>.    {* Campo en el que se buscó *}
+        </p>
+    {else}
+        <div class="table-wrapper">               {* overflow-x para scroll horizontal en móvil *}
+            <table>
+                <thead><tr>
+                    <th>ID</th><th>Nombre</th><th>Edad</th>
+                    <th>Email</th><th>Curso</th>
+                    <th>DWES</th><th>DWEC</th><th>DIW</th>
+                </tr></thead>
+                <tbody>
+                {* foreach genera una fila <tr> por cada alumno encontrado *}
+                {foreach $resultados as $alumno}
+                <tr>
+                    <td>{$alumno['id']}</td>
+                    <td>{$alumno['nombre']}</td>
+                    <td>{$alumno['edad']}</td>
+                    <td>{$alumno['email']}</td>
+                    <td><span class="badge-curso">{$alumno['curso']}</span></td>
+                    {* ?? '-' muestra guion si la asignatura no tiene nota guardada *}
+                    <td>{$alumno['asignaturas']['DWES'] ?? '-'}</td>
+                    <td>{$alumno['asignaturas']['DWEC'] ?? '-'}</td>
+                    <td>{$alumno['asignaturas']['DIW']  ?? '-'}</td>
+                </tr>
+                {/foreach}
+                </tbody>
+            </table>
+        </div>
+    {/if}
+</div>
+{/if}                                             {* Fin del if $mostrarResultados *}
+
+{* ── TABLA CON TODOS LOS ALUMNOS ──────────────────────────────────── *}
+{* Siempre visible, muestra el contenido completo del archivo JSON *}
+<div class="card">
+    <h2>👥 Todos los Alumnos
+        <span class="badge">{count($todos)}</span>  {* Total de alumnos en el JSON *}
+    </h2>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr>
+                <th>ID</th><th>Nombre</th><th>Edad</th>
+                <th>Email</th><th>Curso</th>
+                <th>DWES</th><th>DWEC</th><th>DIW</th>
+            </tr></thead>
+            <tbody>
+            {* $todos contiene getAll() del modelo = todos los registros del JSON *}
+            {foreach $todos as $alumno}
+            <tr>
+                <td>{$alumno['id']}</td>
+                <td>{$alumno['nombre']}</td>
+                <td>{$alumno['edad']}</td>
+                <td>{$alumno['email']}</td>
+                <td><span class="badge-curso">{$alumno['curso']}</span></td>
+                <td>{$alumno['asignaturas']['DWES'] ?? '-'}</td>
+                <td>{$alumno['asignaturas']['DWEC'] ?? '-'}</td>
+                <td>{$alumno['asignaturas']['DIW']  ?? '-'}</td>
+            </tr>
+            {/foreach}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{/block}                                          {* Fin del bloque content *}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<!-- Codificación de caracteres -->
+<meta charset="UTF-8">
+
+<!-- Título de la página -->
+<title>Búsqueda Asturias AJAX</title>
+
+<!-- Estilos básicos -->
+<style>
+
+body{
+font-family:Arial;
+margin:30px;
+}
+
+table{
+border-collapse:collapse;
+width:100%;
+}
+
+th,td{
+border:1px solid #999;
+padding:5px;
+}
+
+th{
+background:#eee;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Título principal -->
+<h1>Búsqueda de Lugares de Asturias (AJAX + JSON)</h1>
+
+<!-- Campo donde el usuario escribe el texto -->
+<input type="text" id="busqueda" placeholder="Buscar...">
+
+<!-- Selector del modo de búsqueda -->
+<select id="modo">
+
+<option value="clave1">Zona</option>
+<option value="clave2">Tipo</option>
+<option value="combinada">Zona-Tipo</option>
+
+<!-- Opción por defecto -->
+<option value="contenido" selected>Nombre lugar</option>
+
+</select>
+
+<!-- Botón que ejecuta la búsqueda -->
+<button onclick="buscar()">Buscar</button>
+
+
+<!-- Tabla donde se mostrarán los resultados -->
+<table id="tabla">
+
+<thead>
+<tr>
+<th>#</th>
+<th>Zona</th>
+<th>Tipo</th>
+<th>Lugar</th>
+</tr>
+</thead>
+
+<tbody></tbody>
+
+</table>
+
+
+<script>
+
+// =====================================================
+// FUNCIÓN PRINCIPAL DE BÚSQUEDA AJAX
+// =====================================================
+function buscar(){
+
+// Obtener texto introducido por el usuario
+let texto = document.getElementById("busqueda").value;
+
+// Obtener modo seleccionado
+let modo  = document.getElementById("modo").value;
+
+
+// =====================================================
+// PETICIÓN AJAX CON FETCH
+// Se llama al archivo api.php enviando parámetros
+// =====================================================
+fetch(`api.php?busqueda=${encodeURIComponent(texto)}&modo=${modo}`)
+
+
+// Convertir respuesta a JSON
+.then(r => r.json())
+
+
+// Procesar datos recibidos del servidor
+.then(data => {
+
+
+// Seleccionar el cuerpo de la tabla
+let tbody = document.querySelector("#tabla tbody");
+
+
+// Limpiar resultados anteriores
+tbody.innerHTML = "";
+
+
+// Si no hay resultados mostrar mensaje
+if(data.length===0){
+tbody.innerHTML="<tr><td colspan=4>No hay resultados</td></tr>";
+return;
+}
+
+
+// Recorrer resultados y crear filas dinámicamente
+data.forEach((item,i)=>{
+
+tbody.innerHTML += `
+<tr>
+<td>${i+1}</td>
+<td>${item.zona}</td>
+<td>${item.tipo}</td>
+<td>${item.lugar}</td>
+</tr>`;
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
